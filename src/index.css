@@ -1,0 +1,270 @@
+@import "tailwindcss";
+
+/* ═════════════════════════════════════════════════
+   DESIGN TOKENS
+   ═════════════════════════════════════════════════ */
+:root {
+  --color-bg-primary: #222831;
+  --color-bg-secondary: #393E46;
+  --color-text-primary: #FFFFFF;
+  --color-text-muted: rgba(255, 255, 255, 0.5);
+  --color-accent: rgba(255, 255, 255, 0.08);
+  --font-primary: 'Inter', sans-serif;
+
+  /* PERF: easing tokens — GPU-friendly, used everywhere */
+  --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* RESPONSIVE: Fluid spacing token */
+  --section-pad-x: clamp(20px, 5vw, 80px);
+  --section-pad-y: clamp(80px, 12vw, 200px);
+}
+
+/* ═════════════════════════════════════════════════
+   BASE RESET
+   ═════════════════════════════════════════════════ */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: auto; /* Lenis handles smooth scroll */
+}
+
+body {
+  font-family: var(--font-primary);
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* RESPONSIVE: Base font size scales fluidly */
+  font-size: clamp(15px, 1.8vw, 18px);
+}
+
+/* ═════════════════════════════════════════════════
+   NOISE TEXTURE OVERLAY
+   PERF: Fixed position, pointer-events:none — own GPU layer
+   ═════════════════════════════════════════════════ */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 256px 256px;
+}
+
+/* ═════════════════════════════════════════════════
+   SELECTION + SCROLLBAR
+   ═════════════════════════════════════════════════ */
+::selection {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--color-bg-primary); }
+::-webkit-scrollbar-thumb { background: var(--color-bg-secondary); border-radius: 3px; }
+
+/* ═════════════════════════════════════════════════
+   TYPOGRAPHY — RESPONSIVE clamp() SYSTEM
+   Hero:          clamp(36px, 8vw, 110px)
+   Section title: clamp(28px, 5vw, 72px)
+   Subheading:    clamp(16px, 2.5vw, 22px)
+   Body:          clamp(14px, 1.6vw, 18px)
+   Overline:      clamp(9px, 1.2vw, 12px)
+   ═════════════════════════════════════════════════ */
+.typo-hero {
+  font-size: clamp(36px, 8vw, 110px);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 0.9;
+}
+
+.typo-section {
+  font-size: clamp(28px, 5vw, 72px);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+}
+
+.typo-subheading {
+  font-size: clamp(16px, 2.5vw, 22px);
+  font-weight: 300;
+  line-height: 1.5;
+}
+
+.typo-body {
+  font-size: clamp(14px, 1.6vw, 18px);
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+.typo-overline {
+  font-size: clamp(9px, 1.2vw, 12px);
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+/* ═════════════════════════════════════════════════
+   GLOW TYPOGRAPHY — READABILITY
+   Dark shadow base + white glow top ensures
+   text is readable over bright product images
+   ═════════════════════════════════════════════════ */
+.text-glow {
+  text-shadow:
+    0 2px 16px rgba(34, 40, 49, 0.8),
+    0 0 40px rgba(255, 255, 255, 0.10),
+    0 0 80px rgba(255, 255, 255, 0.03);
+}
+
+.text-glow-strong {
+  text-shadow:
+    0 4px 24px rgba(34, 40, 49, 0.9),
+    0 0 20px rgba(255, 255, 255, 0.20),
+    0 0 60px rgba(255, 255, 255, 0.08),
+    0 0 120px rgba(255, 255, 255, 0.03);
+}
+
+/* ═════════════════════════════════════════════════
+   GLASSMORPHISM
+   ═════════════════════════════════════════════════ */
+.glass {
+  background: rgba(57, 62, 70, 0.3);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.glass-strong {
+  background: rgba(57, 62, 70, 0.5);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ═════════════════════════════════════════════════
+   AMBIENT ORBS + VIGNETTE
+   ═════════════════════════════════════════════════ */
+.ambient-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.15;
+  pointer-events: none;
+}
+
+.vignette::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 50%, rgba(34, 40, 49, 0.6) 100%);
+  z-index: 1;
+}
+
+/* ═════════════════════════════════════════════════
+   BLUR PLATE — READABILITY
+   Dark radial gradient + backdrop blur behind text
+   overlaying images. Guarantees contrast.
+   ═════════════════════════════════════════════════ */
+.blur-plate {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(34, 40, 49, 0.85) 0%,
+    rgba(34, 40, 49, 0.4) 60%,
+    transparent 100%
+  );
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* ═════════════════════════════════════════════════
+   BUTTONS — PERF: Only animate transform + shadow
+   ═════════════════════════════════════════════════ */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: clamp(12px, 1.5vw, 16px) clamp(24px, 3vw, 36px);
+  background: var(--color-text-primary);
+  color: var(--color-bg-primary);
+  font-family: var(--font-primary);
+  font-weight: 600;
+  font-size: clamp(13px, 1.4vw, 16px);
+  letter-spacing: 0.02em;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.4s var(--ease-premium), box-shadow 0.4s var(--ease-premium);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, transparent 50%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), 0 0 60px rgba(255, 255, 255, 0.1);
+}
+.btn-primary:hover::before { opacity: 1; }
+.btn-primary:active { transform: translateY(0) scale(0.98); }
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: clamp(12px, 1.5vw, 16px) clamp(24px, 3vw, 36px);
+  background: transparent;
+  color: var(--color-text-primary);
+  font-family: var(--font-primary);
+  font-weight: 500;
+  font-size: clamp(13px, 1.4vw, 16px);
+  letter-spacing: 0.02em;
+  border-radius: 50px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  transition: transform 0.4s var(--ease-premium), box-shadow 0.4s var(--ease-premium), border-color 0.4s var(--ease-premium), background 0.4s var(--ease-premium);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+.btn-secondary:active { transform: translateY(0); }
+
+/* ═════════════════════════════════════════════════
+   SECTION SPACING — Fluid with clamp()
+   ═════════════════════════════════════════════════ */
+.section-padding {
+  padding: var(--section-pad-y) var(--section-pad-x);
+}
+
+/* ═════════════════════════════════════════════════
+   CANVAS CONTAINER
+   ═════════════════════════════════════════════════ */
+.scroll-sequence-canvas {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  max-width: 100%;
+  max-height: 100vh;
+  will-change: contents;
+}
